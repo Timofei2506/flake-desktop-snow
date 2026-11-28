@@ -1,6 +1,6 @@
 'use strict';
 // Flake — main process. Transparent, click-through snow that settles on real window edges.
-const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, dialog, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, dialog, shell, globalShortcut, powerMonitor } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -70,6 +70,13 @@ function broadcast(channel, payload) {
   if (panel && !panel.isDestroyed()) panel.webContents.send(channel, payload);
 }
 
+function applyPowerMode() {
+  let onBattery = false;
+  try { onBattery = powerMonitor.isOnBatteryPower(); } catch (e) {}
+  const low = !!(settings.energySaver && onBattery);
+  for (const w of windows) if (!w.isDestroyed()) w.webContents.send('flake:lowpower', low);
+}
+
 function displayFor(mode) {
   const all = screen.getAllDisplays();
   if (mode === 'primary') return [screen.getPrimaryDisplay()];
@@ -103,6 +110,7 @@ function createOverlays() {
       win.showInactive();
       win.setIgnoreMouseEvents(true, { forward: true });
       win.webContents.send('flake:settings', settings);
+      applyPowerMode();
       if (paused) win.webContents.send('flake:paused', true);
     });
     win.on('closed', () => { windows = windows.filter((x) => x !== win); });
@@ -153,6 +161,7 @@ function buildTray() {
       click: () => { settings.cursor = c; saveSettings(); },
     })) },
     { label: 'Смести весь снег', accelerator: t('clear'), click: () => broadcast('flake:clear') },
+    { label: interactive ? '✓ Режим лепки (клики ловит снег)' : 'Режим лепки (снежки мышью)', accelerator: t('snowball'), click: () => setInteractive(!interactive, 20) },
     { type: 'separator' },
     { label: 'Запускать при входе', type: 'checkbox', checked: settings.autostart, click: (i) => setAutostart(i.checked) },
     { label: 'Открыть папку настроек', click: () => shell.openPath(CONFIG_DIR) },
@@ -160,6 +169,40 @@ function buildTray() {
     { type: 'separator' },
     { label: 'Выход', click: () => { app.isQuitting = true; app.quit(); } },
   ]));
+}
+
+
+// --- горячие клавиши ---------------------------------------------------------
+let interactive = false;
+let interactiveTimer = null;
+
+function setInteractive(on, seconds) {
+  interactive = !!on;
+  for (const w of windows) if (!w.isDestroyed()) {
+    w.setIgnoreMouseEvents(!interactive, { forward: true });
+    w.webContents.send('flake:interactive', interactive);
+  }
+  if (tray) tray.setToolTip(interactive ? 'Flake — режим лепки: клики ловит снег' : (paused ? 'Flake — на паузе' : 'Flake — снег идёт'));
+  clearTimeout(interactiveTimer);
+  if (interactive) {
+    interactiveTimer = setTimeout(() => setInteractive(false), (seconds || 20) * 1000);
+  }
+}
+
+function registerHotkeys() {
+  globalShortcut.unregisterAll();
+  const map = {
+    toggle: () => { settings.enabled = !settings.enabled; saveSettings(); for (const w of windows) if (!w.isDestroyed()) w[settings.enabled ? 'showInactive' : 'hide'](); buildTray(); },
+    pause: () => togglePause(),
+    settings: () => createPanel(),
+    clear: () => broadcast('flake:clear'),
+    snowball: () => setInteractive(!interactive, 20),
+  };
+  for (const [k, fn] of Object.entries(map)) {
+    const acc = (settings.hotkeys || {})[k];
+    if (!acc) continue;
+    try { globalShortcut.register(acc, fn); } catch (e) {}
+  }
 }
 
 function togglePause() {
@@ -182,6 +225,7 @@ ipcMain.on('flake:set', (_e, patch) => {
   saveSettings();
   if (patch.monitorMode && patch.monitorMode !== prevMode) createOverlays();
   if (patch.autostart !== undefined) setAutostart(!!patch.autostart);
+  if (patch.hotkeys) registerHotkeys();
   if (patch.enabled !== undefined) {
     for (const w of windows) if (!w.isDestroyed()) w[settings.enabled ? 'showInactive' : 'hide']();
   }
@@ -189,6 +233,7 @@ ipcMain.on('flake:set', (_e, patch) => {
 });
 ipcMain.on('flake:reset', () => { settings = JSON.parse(JSON.stringify(DEFAULTS)); saveSettings(); createOverlays(); buildTray(); });
 ipcMain.on('flake:tool', (_e, t) => { tool = t; });
+ipcMain.on('flake:interactive', (_e, on) => setInteractive(on, 20));
 ipcMain.on('flake:openPanel', () => createPanel());
 ipcMain.on('flake:quit', () => { app.isQuitting = true; app.quit(); });
 ipcMain.handle('flake:panelBounds', () => (panel && !panel.isDestroyed()) ? panel.getBounds() : null);
@@ -200,41 +245,6 @@ ipcMain.on('flake:dragging', (_e, dragging, offset) => {
 });
 
 
-// --- dev: снимки окон для проверки сборки (FLAKE_SHOT=1) ---------------------
-async function devShots() {
-  const fsx = require('fs');
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  await wait(2500);
-  try {
-    if (panel && !panel.isDestroyed()) {
-      const img = await panel.webContents.capturePage();
-      fsx.writeFileSync('/tmp/shot_panel.png', img.toPNG());
-      for (const tab of ['look', 'wind', 'settle', 'tools', 'fun', 'app']) {
-        await panel.webContents.executeJavaScript(`document.querySelector('nav button[data-tab="${tab}"]').click()`);
-        await wait(350);
-        const im2 = await panel.webContents.capturePage();
-        fsx.writeFileSync('/tmp/shot_tab_' + tab + '.png', im2.toPNG());
-      }
-    }
-    for (let i = 0; i < windows.length; i++) {
-      const w = windows[i];
-      await wait(4000);
-      const info = await w.webContents.executeJavaScript('window.__flakeDebug ? window.__flakeDebug() : null').catch((e) => String(e));
-      await w.webContents.executeJavaScript('window.__flakeBurst && window.__flakeBurst(14)').catch(() => {});
-      await wait(1200);
-      await w.webContents.insertCSS('html,body{background:#0a1a2e !important}');
-      await wait(500);
-      const img = await w.webContents.capturePage({ x: 0, y: 0, width: w.getBounds().width, height: w.getBounds().height });
-      fsx.writeFileSync('/tmp/shot_snow_' + i + '.png', img.toPNG());
-      fsx.writeFileSync('/tmp/shot_snowinfo_' + i + '.json', JSON.stringify(info));
-    }
-    const errs = await Promise.all(windows.map((w) => w.webContents.executeJavaScript('window.__flakeErrors || []')));
-    fsx.writeFileSync('/tmp/shot_errors.json', JSON.stringify(errs));
-  } catch (e) { fsx.writeFileSync('/tmp/shot_errors.json', JSON.stringify([String(e)])); }
-  app.isQuitting = true;
-  app.quit();
-}
-
 // --- lifecycle -------------------------------------------------------------
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) { app.quit(); } else {
@@ -243,14 +253,16 @@ if (!gotLock) { app.quit(); } else {
     if (IS_MAC && app.dock) app.dock.hide();
     createOverlays();
     buildTray();
+    registerHotkeys();
+    try { powerMonitor.on('on-battery', applyPowerMode); powerMonitor.on('on-ac', applyPowerMode); } catch (e) {}
     const hidden = process.argv.includes('--hidden');
     if (!hidden) createPanel();
-    if (process.env.FLAKE_SHOT) devShots();
     if (settings.autostart) app.setLoginItemSettings({ openAtLogin: true, openAsHidden: true, args: ['--hidden'] });
     screen.on('display-added', createOverlays);
     screen.on('display-removed', createOverlays);
     screen.on('display-metrics-changed', createOverlays);
   });
   app.on('window-all-closed', (e) => { e.preventDefault && e.preventDefault(); });
+  app.on('will-quit', () => globalShortcut.unregisterAll());
   app.on('before-quit', () => { app.isQuitting = true; for (const w of windows) if (!w.isDestroyed()) w.destroy(); });
 }

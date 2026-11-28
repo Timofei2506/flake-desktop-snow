@@ -18,6 +18,7 @@
   };
   let S = Object.assign({}, DEFAULT_STATE);
   let paused = false;
+  let lowPower = false;
   let raf = 0, last = 0, simTime = 0;
 
   // ---------------------------------------------------------------- состояние мира
@@ -68,7 +69,8 @@
   // ---------------------------------------------------------------- снежинки
   function flakeCount() {
     const area = (W * H) / (1920 * 1080);
-    return Math.round(S.density * clamp(area, 0.35, 2.2));
+    const base = S.density * (lowPower ? 0.45 : 1);
+    return Math.round(base * clamp(area, 0.35, 2.2));
   }
 
   function spawnFlake(f, top) {
@@ -468,6 +470,7 @@
   });
   window.addEventListener('mouseleave', () => { mouse.active = false; mouse.down = false; });
   window.addEventListener('mousedown', (e) => {
+    if (!interactiveMode) return;
     mouse.down = true;
     if (tool === 'SNOWBALL') { spawnBall(e.clientX, e.clientY, rnd(9, 15)); }
     else if (tool === 'MITTEN') {
@@ -494,6 +497,10 @@
   });
   window.addEventListener('flake:clear', () => { balls.length = 0; for (const l of ledges) l.level = 0; });
   document.addEventListener('flake:paused', (e) => { paused = !!e.detail; });
+  let interactiveMode = false;
+  document.addEventListener('flake:interactive', (e) => { interactiveMode = !!e.detail; });
+  document.addEventListener('flake:lowpower', (e) => { lowPower = !!e.detail; syncFlakes(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && interactiveMode && window.flake) window.flake.setInteractive(false); });
 
   // Применяем настройки, присланные главным процессом
   window.addEventListener('DOMContentLoaded', () => {

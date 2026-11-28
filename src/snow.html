@@ -21,6 +21,8 @@
     window.flake.onSettings((s) => window.dispatchEvent(new CustomEvent('flake:settings', { detail: s })));
     window.flake.onClear(() => window.dispatchEvent(new CustomEvent('flake:clear')));
     window.flake.onPaused((p) => window.dispatchEvent(new CustomEvent('flake:paused', { detail: p })));
+    window.flake.onInteractive((on) => window.dispatchEvent(new CustomEvent('flake:interactive', { detail: on })));
+    window.flake.onLowPower && window.flake.onLowPower((on) => window.dispatchEvent(new CustomEvent('flake:lowpower', { detail: on })));
     window.flake.displayInfo && window.flake.getSettings().then(() => {});
   });
 </script>

@@ -14,4 +14,7 @@ contextBridge.exposeInMainWorld('flake', {
   onSettings: (cb) => ipcRenderer.on('flake:settings', (_e, s) => cb(s)),
   onPaused: (cb) => ipcRenderer.on('flake:paused', (_e, p) => cb(p)),
   onClear: (cb) => ipcRenderer.on('flake:clear', () => cb()),
+  onInteractive: (cb) => ipcRenderer.on('flake:interactive', (_e, on) => cb(on)),
+  onLowPower: (cb) => ipcRenderer.on('flake:lowpower', (_e, on) => cb(on)),
+  setInteractive: (on) => ipcRenderer.send('flake:interactive', on),
 });
