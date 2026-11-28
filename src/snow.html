@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Flake — snow</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: transparent; }
+  * { pointer-events: none; user-select: none; -webkit-user-select: none; }
+  #snow { position: fixed; inset: 0; display: block; }
+  #hud { display: none; }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="hud"></div>
+<script src="snow.js"></script>
+<script>
+  // preload → CustomEvent-ы, чтобы движок был независим от Electron
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.flake) return;
+    window.flake.onSettings((s) => window.dispatchEvent(new CustomEvent('flake:settings', { detail: s })));
+    window.flake.onClear(() => window.dispatchEvent(new CustomEvent('flake:clear')));
+    window.flake.onPaused((p) => window.dispatchEvent(new CustomEvent('flake:paused', { detail: p })));
+    window.flake.displayInfo && window.flake.getSettings().then(() => {});
+  });
+</script>
+</body>
+</html>
