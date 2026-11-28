@@ -1,5 +1,9 @@
 # ❄ Flake — снег на рабочем столе
 
+![Снег на рабочем столе](shots/snow-preview.png)
+
+![Настройки](shots/settings-snow.png)
+
 **Бесплатно. Без ключей, подписок и регистрации.** macOS и Windows.
 
 Снег идёт поверх всех окон: снежинки летят с настоящей физикой, копятся сугробы на кромках
@@ -11,11 +15,14 @@
 
 Смотрите раздел **Releases** этого репозитория:
 
+**https://github.com/Timofei2506/flake-desktop-snow/releases/latest**
+
 | Платформа | Файл | Как поставить |
 |---|---|---|
-| **Windows 10/11 (x64)** | `Flake-win64.zip` | распаковать в любую папку → запустить `Flake.exe` |
-| **macOS Apple Silicon** (M1–M4) | `Flake-1.0.0-mac-arm64.zip` | распаковать → перетащить `Flake.app` в «Программы» |
-| **macOS Intel** (x64) | `Flake-1.0.0-mac-x64.zip` | то же |
+| **Windows 10/11 (AMD/Intel)** | `Flake-1.0.1-win-x64.zip` | распаковать → `Flake.exe` |
+| **Windows на ARM** (Snapdragon) | `Flake-1.0.1-win-arm64.zip` | то же |
+| **macOS Apple Silicon** (M1–M4) | `Flake-1.0.1-mac-arm64.zip` | распаковать → `Flake.app` в «Программы» |
+| **macOS Intel** | `Flake-1.0.1-mac-x64.zip` | то же |
 
 ### Первый запуск
 

@@ -1,7 +1,7 @@
 {
   "name": "flake-snow",
   "productName": "Flake",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free snow on your desktop for macOS and Windows",
   "main": "src/main.js",
   "license": "MIT",
