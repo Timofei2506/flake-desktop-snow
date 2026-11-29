@@ -38,7 +38,8 @@ const DEFAULTS = {
   monitorMode: 'all',
   toolScale: 1,
   sound: false,
-  theme: 'classic',
+  theme: 'frost',
+  sparkle: 0.6, crystals: 0.5, streaks: 0.5, depth: 1,
 };
 
 const CONFIG_DIR = app.getPath('userData');
@@ -66,8 +67,30 @@ function saveSettings() {
 }
 
 function broadcast(channel, payload) {
-  for (const w of windows) { if (!w.isDestroyed()) w.webContents.send(channel, payload); }
+  for (const w of windows) {
+    if (w.isDestroyed()) continue;
+    const d = screen.getDisplayMatching(w.getBounds());
+    w.webContents.send(channel, channel === 'flake:settings' ? settingsForDisplay(d) : payload);
+  }
   if (panel && !panel.isDestroyed()) panel.webContents.send(channel, payload);
+}
+
+function settingsForDisplay(d) {
+  let taskbar = 0, dock = 0, dockSide = 'bottom';
+  if (process.platform === 'win32') {
+    // рабочая область меньше экрана => есть панель задач
+    const wa = d.workArea, b = d.bounds;
+    taskbar = Math.max(0, b.height - wa.height);
+  } else if (process.platform === 'darwin') {
+    const wa = d.workArea, b = d.bounds;
+    const bottom = Math.max(0, (b.y + b.height) - (wa.y + wa.height));
+    const left = Math.max(0, wa.x - b.x);
+    const right = Math.max(0, (b.x + b.width) - (wa.x + wa.width));
+    if (bottom > 0) { dock = bottom; dockSide = 'bottom'; }
+    else if (left > 0) { dock = left; dockSide = 'left'; }
+    else if (right > 0) { dock = right; dockSide = 'right'; }
+  }
+  return Object.assign({}, settings, { taskbar, dock, dockSide });
 }
 
 function applyPowerMode() {
@@ -109,7 +132,7 @@ function createOverlays() {
     win.once('ready-to-show', () => {
       win.showInactive();
       win.setIgnoreMouseEvents(true, { forward: true });
-      win.webContents.send('flake:settings', settings);
+      win.webContents.send('flake:settings', settingsForDisplay(d));
       applyPowerMode();
       if (paused) win.webContents.send('flake:paused', true);
     });
@@ -196,6 +219,7 @@ function registerHotkeys() {
     pause: () => togglePause(),
     settings: () => createPanel(),
     clear: () => broadcast('flake:clear'),
+    burst: () => broadcast('flake:burst', 14),
     snowball: () => setInteractive(!interactive, 20),
   };
   for (const [k, fn] of Object.entries(map)) {
@@ -261,6 +285,7 @@ if (!gotLock) { app.quit(); } else {
     screen.on('display-added', createOverlays);
     screen.on('display-removed', createOverlays);
     screen.on('display-metrics-changed', createOverlays);
+    screen.on('display-metrics-changed', () => { for (const w of windows) if (!w.isDestroyed()) { const d = screen.getDisplayMatching(w.getBounds()); w.webContents.send('flake:settings', settingsForDisplay(d)); } });
   });
   app.on('window-all-closed', (e) => { e.preventDefault && e.preventDefault(); });
   app.on('will-quit', () => globalShortcut.unregisterAll());

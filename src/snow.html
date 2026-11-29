@@ -4,27 +4,40 @@
 <meta charset="utf-8">
 <title>Flake — snow</title>
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: transparent; }
   * { pointer-events: none; user-select: none; -webkit-user-select: none; }
-  #snow { position: fixed; inset: 0; display: block; }
-  #hud { display: none; }
+  #snow { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
-<div id="hud"></div>
-<script src="snow.js"></script>
+<script src="engine.js"></script>
 <script>
-  // preload → CustomEvent-ы, чтобы движок был независим от Electron
-  window.addEventListener('DOMContentLoaded', () => {
-    if (!window.flake) return;
-    window.flake.onSettings((s) => window.dispatchEvent(new CustomEvent('flake:settings', { detail: s })));
-    window.flake.onClear(() => window.dispatchEvent(new CustomEvent('flake:clear')));
-    window.flake.onPaused((p) => window.dispatchEvent(new CustomEvent('flake:paused', { detail: p })));
-    window.flake.onInteractive((on) => window.dispatchEvent(new CustomEvent('flake:interactive', { detail: on })));
-    window.flake.onLowPower && window.flake.onLowPower((on) => window.dispatchEvent(new CustomEvent('flake:lowpower', { detail: on })));
-    window.flake.displayInfo && window.flake.getSettings().then(() => {});
-  });
+(function () {
+  const engine = window.FlakeEngine.create(document.getElementById('snow'), { preview: false });
+  window.__flakeDebug = engine.debug;
+  window.__flakeBurst = engine.burst;
+
+  const on = (name, fn) => window.addEventListener(name, (e) => fn(e.detail));
+  on('flake:settings', (s) => engine.setSettings(s));
+  on('flake:clear', () => engine.clear());
+  on('flake:paused', (p) => engine.setPaused(p));
+  on('flake:interactive', (v) => engine.setInteractive(v));
+  on('flake:lowpower', (v) => engine.setLowPower(v));
+  on('flake:windows', (r) => engine.setRects(r));
+  on('flake:burst', (n) => engine.burst(n));
+
+  if (window.flake) {
+    window.flake.onSettings((s) => engine.setSettings(s));
+    window.flake.onClear(() => engine.clear());
+    window.flake.onPaused((p) => engine.setPaused(p));
+    window.flake.onInteractive((v) => engine.setInteractive(v));
+    window.flake.onLowPower((v) => engine.setLowPower(v));
+    window.flake.onBurst((n) => engine.burst(n));
+    window.flake.getSettings().then((s) => engine.setSettings(s));
+  }
+  window.addEventListener('resize', () => engine.resize());
+})();
 </script>
 </body>
 </html>

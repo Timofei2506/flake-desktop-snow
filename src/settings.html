@@ -5,124 +5,197 @@
 <title>Flake — настройки</title>
 <style>
   :root{
-    --bg:#080d16; --panel:#101a2b; --panel2:#0c1522; --line:#1e2c42; --txt:#e8f0fb;
-    --dim:#8fa3bf; --acc:#7cc4ff; --acc2:#c8ff2e; --warn:#ffb84d; --snow:#eaf4ff;
-    --radius:16px;
+    --bg:#070b12; --panel:rgba(17,27,42,.82); --line:#1d2b40; --txt:#eaf2ff; --dim:#8ea3c0;
+    --acc:#8fd0ff; --lime:#c8ff2e; --warn:#ffb454; --radius:18px;
+    --shadow:0 24px 60px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:
-     radial-gradient(1100px 600px at 12% -12%,rgba(124,196,255,.16),transparent 62%),
-     radial-gradient(900px 520px at 92% 4%,rgba(200,255,46,.10),transparent 60%),
-     linear-gradient(180deg,#0a1220,#070b13 70%);
-     color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-  .app{display:grid;grid-template-columns:232px 1fr;height:100%}
-  /* ---- sidebar ---- */
-  aside{border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(9,15,25,.72);backdrop-filter:blur(14px)}
-  .brand{display:flex;align-items:center;gap:10px;margin:0 6px 16px}
-  .brand .ico{width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,#dff1ff,#9ccbf5);display:grid;place-items:center;color:#123;font-size:18px;box-shadow:0 8px 22px -10px rgba(190,225,255,.9)}
-  .brand b{font-size:16px;letter-spacing:.2px}
-  .brand small{display:block;color:var(--dim);font-size:11px;font-weight:500}
-  nav button{all:unset;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--dim);cursor:pointer;font-weight:600;font-size:13.5px;transition:.16s}
-  nav button:hover{background:rgba(124,196,255,.09);color:var(--txt)}
-  nav button.on{background:linear-gradient(90deg,rgba(124,196,255,.20),rgba(124,196,255,.05));color:#fff;box-shadow:inset 0 0 0 1px rgba(124,196,255,.28)}
-  nav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+  html,body{margin:0;height:100%;overflow:hidden;color:var(--txt);
+    font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 700px at 8% -18%,rgba(120,190,255,.20),transparent 60%),
+      radial-gradient(900px 600px at 96% -4%,rgba(200,255,46,.10),transparent 62%),
+      radial-gradient(700px 500px at 60% 120%,rgba(150,120,255,.14),transparent 60%),
+      linear-gradient(180deg,#080d16,#050810 75%)}
+  .app{display:grid;grid-template-columns:242px 1fr;height:100%}
+
+  /* ---------- sidebar ---------- */
+  aside{border-right:1px solid var(--line);padding:20px 14px 14px;display:flex;flex-direction:column;gap:4px;
+    background:linear-gradient(180deg,rgba(11,18,29,.9),rgba(8,12,20,.75));backdrop-filter:blur(18px)}
+  .brand{display:flex;align-items:center;gap:11px;margin:0 8px 18px}
+  .brand .ico{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:20px;color:#0b2233;
+    background:radial-gradient(circle at 30% 25%,#ffffff,#bfe2ff 55%,#86b9e6);
+    box-shadow:0 12px 26px -14px rgba(170,215,255,.95), inset 0 1px 0 #fff}
+  .brand b{font-size:16.5px;letter-spacing:.2px;display:block}
+  .brand small{color:var(--dim);font-size:10.5px;font-weight:600;letter-spacing:.02em}
+  nav{display:flex;flex-direction:column;gap:3px}
+  nav button{all:unset;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#a8bcd8;
+    cursor:pointer;font-weight:650;font-size:13.5px;transition:background .16s,color .16s,transform .12s}
+  nav button:hover{background:rgba(140,200,255,.09);color:#fff}
+  nav button.on{background:linear-gradient(90deg,rgba(140,200,255,.22),rgba(140,200,255,.04));color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(140,200,255,.3), 0 10px 24px -22px #9dd0ff}
+  nav button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
   .spacer{flex:1}
-  .foot{font-size:11px;color:var(--dim);padding:10px 8px;border-top:1px solid var(--line);line-height:1.5}
-  .foot b{color:var(--acc2)}
-  /* ---- content ---- */
-  main{overflow:auto;padding:22px 26px 40px}
+  .foot{font-size:10.8px;color:#75899f;padding:12px 8px 2px;border-top:1px solid var(--line);line-height:1.6}
+  .foot b{color:var(--lime)}
+
+  /* ---------- content ---------- */
+  main{overflow-y:auto;padding:20px 26px 26px;display:flex;flex-direction:column;gap:16px}
   main::-webkit-scrollbar{width:10px}
-  main::-webkit-scrollbar-thumb{background:#1b2942;border-radius:8px}
-  section{display:none;max-width:760px}
-  section.on{display:block;animation:fade .22s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  h2{font-size:20px;margin:0 0 4px;letter-spacing:-.2px}
-  .lead{color:var(--dim);margin:0 0 18px;font-size:13.5px}
-  .card{background:linear-gradient(180deg,rgba(18,29,46,.92),rgba(12,20,32,.92));border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
-  .row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(30,44,66,.75)}
-  .row:last-child{border-bottom:0;padding-bottom:2px}
+  main::-webkit-scrollbar-thumb{background:#1b2942;border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+
+  .hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);
+    min-height:186px;display:grid;grid-template-columns:1fr auto;align-items:stretch;background:#050a14}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,9,16,.92) 0%,rgba(5,9,16,.62) 42%,rgba(5,9,16,.12) 70%)}
+  .hero .txt{position:relative;padding:20px 22px;z-index:2}
+  .hero h1{margin:0;font-size:23px;letter-spacing:-.4px}
+  .hero h1 span{color:var(--lime)}
+  .hero p{margin:6px 0 0;color:#a9c0da;font-size:12.8px;max-width:420px}
+  .hero .pills{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+  .pill{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#0a1626;
+    background:linear-gradient(180deg,#d8f0ff,#a9d6f7);border-radius:999px;padding:5px 9px}
+  .pill.ghost{background:rgba(255,255,255,.08);color:#cfe2f7;border:1px solid rgba(255,255,255,.14)}
+  .hero .acts{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;justify-content:center;padding:18px}
+
+  h2{font-size:17.5px;margin:2px 0 0;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+  h2 .sub{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 18px 12px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  section{display:none;flex-direction:column;gap:14px}
+  section.on{display:flex;animation:up .24s cubic-bezier(.2,.7,.3,1)}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px dashed rgba(29,43,64,.8)}
+  .row:last-child{border-bottom:0;padding-bottom:4px}
   .row .lbl{flex:1;min-width:0}
-  .row .lbl b{display:block;font-size:13.5px;font-weight:700}
-  .row .lbl span{display:block;color:var(--dim);font-size:11.8px;margin-top:2px}
-  .val{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700;font-size:12.5px;min-width:44px;text-align:right}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:190px;height:26px;background:transparent;cursor:pointer}
-  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#2f4b6e,#1a2740)}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bcd9f5 60%,#7fa9cf);box-shadow:0 2px 10px rgba(150,200,255,.5),0 0 0 1px #0c1522}
-  .seg{display:flex;background:#0a1220;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .seg button{all:unset;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--dim);cursor:pointer;transition:.15s}
-  .seg button.on{background:rgba(124,196,255,.18);color:#fff}
-  .sw{position:relative;width:46px;height:26px;border-radius:999px;background:#1b2740;border:1px solid var(--line);cursor:pointer;flex:0 0 auto;transition:.2s}
-  .sw:after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#93a8c4;transition:.2s}
-  .sw.on{background:linear-gradient(90deg,#2f6d9c,#4aa3d8);border-color:#3f7fae}
-  .sw.on:after{transform:translateX(20px);background:#eaf6ff}
-  select,input[type=text]{background:#0a1220;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;outline:none;min-width:170px}
-  select:focus,input[type=text]:focus{border-color:#3f7fae;box-shadow:0 0 0 3px rgba(124,196,255,.15)}
-  .kbd{font:600 11.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;background:#0a1220;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:6px 9px;color:#cfe6ff;cursor:pointer}
-  .kbd.rec{background:rgba(200,255,46,.15);border-color:var(--acc2);color:var(--acc2)}
-  .btn{all:unset;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px;text-align:center}
-  .btn.pri{background:linear-gradient(180deg,#a9e2ff,#6fb9ec);color:#08121f;box-shadow:0 10px 26px -14px rgba(140,205,255,.9)}
-  .btn.ghost{background:#101a2b;border:1px solid var(--line);color:var(--txt)}
-  .btn.danger{background:rgba(255,86,110,.14);border:1px solid rgba(255,86,110,.4);color:#ff93a5}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .hint{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.55}
-  .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#08121f;background:var(--acc2);border-radius:999px;padding:3px 8px;margin-left:8px;vertical-align:middle}
-  .preset{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .preset button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0b1421;transition:.16s}
-  .preset button:hover{border-color:#3f7fae;transform:translateY(-2px)}
+  .row .lbl b{display:block;font-size:13.4px;font-weight:700;letter-spacing:.1px}
+  .row .lbl span{display:block;color:var(--dim);font-size:11.7px;margin-top:2px;line-height:1.45}
+  .val{font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--acc);
+    background:rgba(140,200,255,.1);border:1px solid rgba(140,200,255,.22);border-radius:8px;padding:6px 8px;min-width:54px;text-align:center}
+
+  input[type=range]{-webkit-appearance:none;appearance:none;width:180px;height:24px;background:transparent;cursor:pointer;flex:0 0 auto}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(140,200,255,.85),rgba(200,255,46,.7) var(--pct,50%),#182337 var(--pct,50%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;margin-top:-6.5px;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#fff,#cbe6ff 58%,#8db4d8);
+    box-shadow:0 3px 12px rgba(150,205,255,.65), 0 0 0 1px #0b1220;transition:transform .12s}
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+
+  .seg{display:flex;background:#0a1220;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:0 0 auto}
+  .seg button{all:unset;padding:8px 13px;font-size:12.4px;font-weight:700;color:#93a8c4;cursor:pointer;transition:.15s;white-space:nowrap}
+  .seg button:hover{color:#fff;background:rgba(140,200,255,.07)}
+  .seg button.on{background:linear-gradient(180deg,rgba(140,200,255,.28),rgba(140,200,255,.12));color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(140,200,255,.35)}
+
+  .sw{position:relative;width:48px;height:27px;border-radius:999px;background:#182337;border:1px solid var(--line);cursor:pointer;flex:0 0 auto;transition:.22s}
+  .sw:after{content:"";position:absolute;top:2.5px;left:2.5px;width:20px;height:20px;border-radius:50%;
+    background:linear-gradient(180deg,#a9bcd6,#778ba6);transition:.22s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .sw.on{background:linear-gradient(90deg,#2f77ab,#59b6ef);border-color:#4c8fc4}
+  .sw.on:after{transform:translateX(21px);background:linear-gradient(180deg,#fff,#dcefff)}
+
+  select,input[type=text]{background:#0a1220;border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 11px;
+    font:inherit;font-size:12.8px;outline:none;min-width:186px;cursor:pointer}
+  select:focus,input[type=text]:focus{border-color:#4c8fc4;box-shadow:0 0 0 3px rgba(140,200,255,.16)}
+  .kbd{font:700 11.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;background:#0a1220;border:1px solid var(--line);
+    border-bottom-width:2.5px;border-radius:9px;padding:7px 10px;color:#cfe6ff;cursor:pointer;transition:.15s}
+  .kbd:hover{border-color:#4c8fc4;color:#fff}
+  .kbd.rec{background:rgba(200,255,46,.16);border-color:var(--lime);color:var(--lime);animation:pulse 1s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 4px rgba(200,255,46,.14)}}
+
+  .btn{all:unset;cursor:pointer;border-radius:13px;padding:11px 16px;font-weight:800;font-size:12.8px;text-align:center;transition:.16s;white-space:nowrap}
+  .btn.pri{background:linear-gradient(180deg,#c3e9ff,#79bdec);color:#06121f;box-shadow:0 14px 30px -16px rgba(150,210,255,.95)}
+  .btn.pri:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt)}
+  .btn.ghost:hover{border-color:#4c8fc4;background:rgba(140,200,255,.1)}
+  .btn.danger{background:rgba(255,86,110,.12);border:1px solid rgba(255,86,110,.38);color:#ff97a8}
+  .btn.danger:hover{background:rgba(255,86,110,.2)}
+
+  .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+  .preset{position:relative;border:1px solid var(--line);border-radius:15px;padding:13px 14px;background:linear-gradient(160deg,#0d1727,#0a1220);
+    cursor:pointer;transition:.18s;overflow:hidden;text-align:left}
+  .preset:hover{border-color:#4c8fc4;transform:translateY(-2px);box-shadow:0 18px 34px -26px #9dd0ff}
   .preset b{display:block;font-size:13px}
-  .preset span{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
-  .swatch{display:flex;gap:8px}
-  .swatch button{all:unset;width:26px;height:26px;border-radius:9px;cursor:pointer;border:2px solid transparent}
-  .swatch button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
-  .tip{margin-top:16px;border-left:3px solid var(--acc2);background:rgba(200,255,46,.07);padding:10px 14px;border-radius:0 12px 12px 0;font-size:12.5px;color:#d9e6f7}
-  .tip b{color:var(--acc2)}
+  .preset span{display:block;color:var(--dim);font-size:11.4px;margin-top:3px;line-height:1.4}
+  .preset i{position:absolute;right:10px;top:10px;font-style:normal;font-size:15px;opacity:.85}
+
+  .swatch{display:flex;gap:9px;align-items:center}
+  .swatch button{all:unset;width:27px;height:27px;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:.15s;position:relative}
+  .swatch button:hover{transform:scale(1.08)}
+  .swatch button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+
+  .tip{border-left:3px solid var(--lime);background:linear-gradient(90deg,rgba(200,255,46,.1),rgba(200,255,46,0));
+    padding:11px 15px;border-radius:0 13px 13px 0;font-size:12.4px;color:#dbe8f8}
+  .tip b{color:var(--lime)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#0b1421}
+  .stat b{font-size:19px;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.3px}
+  .stat span{font-size:11.3px;color:var(--dim);font-weight:650;text-transform:uppercase;letter-spacing:.06em}
+  .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  @media(max-width:900px){.presets{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><div class="ico">❄</div><div><b>Flake</b><small>бесплатный снег на рабочем столе</small></div></div>
+    <div class="brand"><div class="ico">❄</div><div><b>Flake</b><small>снег на рабочем столе · бесплатно</small></div></div>
     <nav>
-      <button data-tab="look" class="on"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>Снегопад</button>
+      <button data-tab="look" class="on"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>Снегопад</button>
       <button data-tab="wind"><svg viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 16h13a3 3 0 1 1-3 3M3 12h18"/></svg>Ветер и физика</button>
-      <button data-tab="settle"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0"/><path d="M9 18a3 3 0 0 1 6 0"/></svg>Сугробы</button>
-      <button data-tab="tools"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6M9 15l6-6"/></svg>Инструменты</button>
-      <button data-tab="fun"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>Снеговики и уборщик</button>
-      <button data-tab="app"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>Приложение</button>
+      <button data-tab="settle"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M6 19a6 6 0 0 1 12 0"/><path d="M9 19a3 3 0 0 1 6 0"/></svg>Сугробы и мороз</button>
+      <button data-tab="tools"><svg viewBox="0 0 24 24"><path d="M5 19l6-6M14 5l5 5M9 15l6-6"/></svg>Инструменты</button>
+      <button data-tab="fun"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c0-3.9 3-6 7-6s7 2.1 7 6"/></svg>Снеговики и уборщик</button>
+      <button data-tab="app"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.2"/><path d="M8 20h8"/></svg>Приложение</button>
     </nav>
     <div class="spacer"></div>
-    <div class="foot">v1.0.0 · <b>бесплатно навсегда</b><br>MIT · без ключей и подписок</div>
+    <div class="foot">v1.1.0 · <b>бесплатно навсегда</b><br>MIT · без ключей и подписок</div>
   </aside>
 
   <main>
-    <!-- ================= СНЕГОПАД ================= -->
+    <div class="hero">
+      <canvas id="preview"></canvas>
+      <div class="veil"></div>
+      <div class="txt">
+        <h1>Пусть идёт снег <span>❄</span></h1>
+        <p>Живой предпросмотр справа — двигайте ползунки и сразу видите результат. Снег ложится на кромки окон, курсор его раздувает, из шаров лепится снеговик.</p>
+        <div class="pills">
+          <span class="pill">бесплатно</span>
+          <span class="pill ghost">macOS + Windows</span>
+          <span class="pill ghost">клики проходят сквозь</span>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn pri" id="pause">⏸ Пауза</button>
+        <button class="btn ghost" id="clear">Смести всё</button>
+      </div>
+    </div>
+
+    <!-- ============ СНЕГОПАД ============ -->
     <section id="look" class="on">
-      <h2>Снегопад</h2>
-      <p class="lead">Сколько снега, какой он крупный и насколько густо ложится.</p>
-
+      <h2>Снегопад <span class="sub">сколько, как крупно и как густо</span></h2>
       <div class="card">
-        <div class="row"><div class="lbl"><b>Снег включён</b><span>Главный выключатель. Пауза — по горячей клавише.</span></div><div class="sw" data-k="enabled"></div></div>
-        <div class="row"><div class="lbl"><b>Плотность</b><span>Число снежинок на экране</span></div><input type="range" data-k="density" min="20" max="900" step="10"><div class="val" data-out="density"></div></div>
-        <div class="row"><div class="lbl"><b>Крупность</b><span>Размер снежинок</span></div><input type="range" data-k="size" min="0.4" max="2.6" step="0.05"><div class="val" data-out="size"></div></div>
-        <div class="row"><div class="lbl"><b>Свечение</b><span>Мягкий ореол вокруг снежинок</span></div><input type="range" data-k="glow" min="0" max="1.6" step="0.02"><div class="val" data-out="glow"></div></div>
-        <div class="row"><div class="lbl"><b>Тип снегопада</b><span>Лёгкий, ровный или метель</span></div>
+        <div class="row"><div class="lbl"><b>Снег включён</b><span>Главный выключатель</span></div><div class="sw" data-k="enabled"></div></div>
+        <div class="row"><div class="lbl"><b>Плотность</b><span>Снежинок на экране</span></div><input type="range" data-k="density" min="20" max="900" step="10"><div class="val" data-out="density"></div></div>
+        <div class="row"><div class="lbl"><b>Крупность</b><span>Размер хлопьев</span></div><input type="range" data-k="size" min="0.4" max="2.6" step="0.05"><div class="val" data-out="size"></div></div>
+        <div class="row"><div class="lbl"><b>Свечение</b><span>Ореол вокруг снежинок и сугробов</span></div><input type="range" data-k="glow" min="0" max="1.8" step="0.02"><div class="val" data-out="glow"></div></div>
+        <div class="row"><div class="lbl"><b>Глубина</b><span>Насколько заметна разница слоёв: дальние мутные и медленные</span></div><input type="range" data-k="depth" min="0.3" max="1.8" step="0.05"><div class="val" data-out="depth"></div></div>
+        <div class="row"><div class="lbl"><b>Тип снегопада</b><span>Спокойный, ровный или метель</span></div>
           <div class="seg" data-seg="snowfall"><button data-v="1">Лёгкий</button><button data-v="2">Ровный</button><button data-v="3">Метель</button></div></div>
-        <div class="row"><div class="lbl"><b>Иней по краям</b><span>Морозная дымка у границ экрана</span></div><input type="range" data-k="frost" min="0" max="1" step="0.02"><div class="val" data-out="frost"></div></div>
+        <div class="row"><div class="lbl"><b>Хвосты за снежинками</b><span>Полосы при сильном ветре</span></div><input type="range" data-k="streaks" min="0" max="1.5" step="0.05"><div class="val" data-out="streaks"></div></div>
       </div>
 
-      <h2 style="font-size:15px;margin:18px 0 10px">Быстрые пресеты</h2>
-      <div class="preset">
-        <button data-preset="calm"><b>Тихий вечер</b><span>мало снега, крупные хлопья</span></button>
-        <button data-preset="storm"><b>Метель</b><span>густо, ветер, метёт</span></button>
-        <button data-preset="newyear"><b>Новый год</b><span>гирлянда + снеговики</span></button>
+      <h2>Пресеты</h2>
+      <div class="presets">
+        <button class="preset" data-preset="calm"><i>🌙</i><b>Тихий вечер</b><span>крупные редкие хлопья, штиль</span></button>
+        <button class="preset" data-preset="storm"><i>🌪</i><b>Метель</b><span>густо, ветер, хвосты</span></button>
+        <button class="preset" data-preset="newyear"><i>🎄</i><b>Новый год</b><span>гирлянда, снеговики, мороз</span></button>
+        <button class="preset" data-preset="cinema"><i>🎬</i><b>Кинематограф</b><span>мало снега, сильное свечение</span></button>
       </div>
-      <div class="tip">Совет: <b>Alt+Shift+S</b> — мгновенно вкл/выкл снег, <b>Alt+Shift+X</b> — смести всё.</div>
+      <div class="tip">Пауза — <b>Alt+Shift+P</b>, вкл/выкл — <b>Alt+Shift+S</b>, смести всё — <b>Alt+Shift+X</b>. Все клавиши переназначаются во вкладке «Приложение».</div>
     </section>
 
-    <!-- ================= ВЕТЕР ================= -->
+    <!-- ============ ВЕТЕР ============ -->
     <section id="wind">
       <h2>Ветер и физика</h2>
-      <p class="lead">Как снег летит: направление, порывы, скорость и гравитация.</p>
       <div class="card">
         <div class="row"><div class="lbl"><b>Автоматический ветер</b><span>Порывы меняются сами, как на улице</span></div><div class="sw" data-k="windAuto"></div></div>
         <div class="row"><div class="lbl"><b>Направление</b><span>−1 влево · 0 штиль · +1 вправо</span></div><input type="range" data-k="wind" min="-1" max="1" step="0.02"><div class="val" data-out="wind"></div></div>
@@ -131,51 +204,52 @@
         <div class="row"><div class="lbl"><b>Скорость времени</b><span>Замедленная съёмка или ускорение</span></div><input type="range" data-k="timeScale" min="0.15" max="2.5" step="0.05"><div class="val" data-out="timeScale"></div></div>
         <div class="row"><div class="lbl"><b>Курсор раздувает снег</b><span>Ведите мышью — снежинки разлетаются</span></div><div class="sw" data-k="cursorBlow"></div></div>
       </div>
-      <div class="tip">Хотите штиль и плавное падение? Выключите авто-ветер, поставьте направление <b>0</b>, покачивание <b>0.3</b>.</div>
+      <div class="tip">Для идеально плавного снега: авто-ветер <b>выкл</b>, направление <b>0</b>, покачивание <b>0.3</b>, скорость времени <b>0.8</b>.</div>
     </section>
 
-    <!-- ================= СУГРОБЫ ================= -->
+    <!-- ============ СУГРОБЫ ============ -->
     <section id="settle">
-      <h2>Сугробы</h2>
-      <p class="lead">Снег копится на нижней кромке экрана и на кромках окон — как настоящий.</p>
+      <h2>Сугробы и мороз</h2>
       <div class="card">
-        <div class="row"><div class="lbl"><b>Снег липнет</b><span>Накапливается и не исчезает сразу</span></div><div class="sw" data-k="stick"></div></div>
+        <div class="row"><div class="lbl"><b>Снег липнет</b><span>Копится на нижней и верхней кромке экрана</span></div><div class="sw" data-k="stick"></div></div>
         <div class="row"><div class="lbl"><b>Толщина сугроба</b><span>Насколько высоко наметёт</span></div><input type="range" data-k="edgeAccum" min="0" max="2" step="0.05"><div class="val" data-out="edgeAccum"></div></div>
         <div class="row"><div class="lbl"><b>Скорость накопления</b><span>Как быстро растёт сугроб</span></div><input type="range" data-k="floorAccum" min="0" max="2" step="0.05"><div class="val" data-out="floorAccum"></div></div>
-        <div class="row"><div class="lbl"><b>Весеннее таяние</b><span>Сугробы постепенно оседают</span></div><div class="sw" data-k="melt"></div></div>
+        <div class="row"><div class="lbl"><b>Искры на сугробах</b><span>Блёстки переливаются на снегу</span></div><input type="range" data-k="sparkle" min="0" max="1.5" step="0.05"><div class="val" data-out="sparkle"></div></div>
+        <div class="row"><div class="lbl"><b>Морозные узоры</b><span>Кристаллы расползаются от краёв экрана</span></div><input type="range" data-k="frost" min="0" max="1" step="0.02"><div class="val" data-out="frost"></div></div>
+        <div class="row"><div class="lbl"><b>Заморозка краёв</b><span>Мягкое голубое свечение у границ</span></div><input type="range" data-k="crystals" min="0" max="1" step="0.02"><div class="val" data-out="crystals"></div></div>
+        <div class="row"><div class="lbl"><b>Весеннее таяние</b><span>Сугробы и снеговики постепенно оседают</span></div><div class="sw" data-k="melt"></div></div>
       </div>
-      <div class="tip">Двойной клик по экрану убирает снежки. Панель задач / Dock не перекрываются — снег рисуется над ними, но <b>клики проходят насквозь</b>.</div>
+      <div class="tip">Панель задач и Dock не перекрываются: снег <b>рисуется выше</b> них, но клики проходят насквозь.</div>
     </section>
 
-    <!-- ================= ИНСТРУМЕНТЫ ================= -->
+    <!-- ============ ИНСТРУМЕНТЫ ============ -->
     <section id="tools">
       <h2>Инструменты</h2>
-      <p class="lead">Что делает курсор, когда вы ведёте им по снегу.</p>
       <div class="card">
         <div class="row"><div class="lbl"><b>Активный инструмент</b><span>Меняется и из трея</span></div>
-          <div class="seg" data-seg="cursor"><button data-v="MITTEN">🧤 Варежка</button><button data-v="SNOWBALL">⚪ Снежок</button><button data-v="SHOVEL">🧹 Убрать</button></div>
-        </div>
-        <div class="row"><div class="lbl"><b>Размер инструмента</b><span>Радиус, на который он влияет</span></div><input type="range" data-k="toolScale" min="0.4" max="2.5" step="0.05"><div class="val" data-out="toolScale"></div></div>
-        <div class="row"><div class="lbl"><b>Гирлянда по верхнему краю</b><span>Огоньки бегут волной</span></div><div class="sw" data-k="lanterns"></div></div>
-        <div class="row"><div class="lbl"><b>Цвет гирлянды</b><span>Тёплый, ледяной, красный, зелёный</span></div>
+          <div class="seg" data-seg="cursor"><button data-v="MITTEN">🧤 Варежка</button><button data-v="SNOWBALL">⚪ Снежок</button><button data-v="SHOVEL">🧹 Убрать</button></div></div>
+        <div class="row"><div class="lbl"><b>Размер инструмента</b><span>Радиус влияния на снег</span></div><input type="range" data-k="toolScale" min="0.4" max="2.5" step="0.05"><div class="val" data-out="toolScale"></div></div>
+        <div class="row"><div class="lbl"><b>Гирлянда по верхнему краю</b><span>Огоньки бегут волной с бликами</span></div><div class="sw" data-k="lanterns"></div></div>
+        <div class="row"><div class="lbl"><b>Цвет гирлянды</b></div>
           <div class="swatch" data-col="lanternColor">
             <button data-c="#FFD166" style="background:#FFD166"></button>
             <button data-c="#8FE3FF" style="background:#8FE3FF"></button>
             <button data-c="#FF6B6B" style="background:#FF6B6B"></button>
             <button data-c="#8CF59A" style="background:#8CF59A"></button>
             <button data-c="#C792FF" style="background:#C792FF"></button>
+            <button data-c="#FFFFFF" style="background:#FFFFFF"></button>
           </div></div>
       </div>
+      <div class="tip">Чтобы клики ловил снег (а не рабочий стол), включите <b>режим лепки</b> — <b>Alt+Shift+B</b> или пункт в трее. Через 20 секунд он выключится сам или по <b>Esc</b>.</div>
     </section>
 
-    <!-- ================= СНЕГОВИКИ ================= -->
+    <!-- ============ СНЕГОВИКИ ============ -->
     <section id="fun">
       <h2>Снеговики и уборщик</h2>
-      <p class="lead">Лепите снежки, ставьте их друг на друга — получится снеговик. А когда наметёт слишком много, выедет уборщик.</p>
       <div class="card">
-        <div class="row"><div class="lbl"><b>Снежки включены</b><span>Клик инструментом «Снежок» лепит шар, «Варежкой» — можно таскать</span></div><div class="sw" data-k="snowman"></div></div>
+        <div class="row"><div class="lbl"><b>Снежки включены</b><span>«Снежок» лепит шар, «Варежка» — таскает и сгребает</span></div><div class="sw" data-k="snowman"></div></div>
         <div class="row"><div class="lbl"><b>Снегоуборщик</b><span>Сам выезжает, когда сугроб становится огромным</span></div><div class="sw" data-k="plow"></div></div>
-        <div class="row"><div class="lbl"><b>Кто чистит</b><span>Выберите персонажа</span></div>
+        <div class="row"><div class="lbl"><b>Кто чистит</b><span>У каждого свой характер и свет фар</span></div>
           <select data-k="plowStyle">
             <option value="tractor">Трактор</option>
             <option value="retro">Ретро-трактор</option>
@@ -183,126 +257,137 @@
             <option value="penguin">Пингвин с лопатой</option>
           </select></div>
       </div>
-      <div class="tip">Снеговик собирается сам: три-четыре шара, поставленных друг на друга, физика удержит их вместе. Чтобы клики ловил снег (а не рабочий стол), включите <b>режим лепки</b> — клавишей «Слепить снежок» или из трея; через 20 секунд он выключится сам, или нажмите Esc.</div>
+      <div class="mini">
+        <div class="stat"><b id="st-flakes">—</b><span>снежинок</span></div>
+        <div class="stat"><b id="st-balls">0</b><span>снежков</span></div>
+        <div class="stat"><b id="st-ledges">0</b><span>сугроб</span></div>
+      </div>
+      <div class="tip">Шар, который катится по сугробу, <b>растёт</b>. Поставьте три шара друг на друга — у верхнего появятся глаза и морковка.</div>
     </section>
 
-    <!-- ================= ПРИЛОЖЕНИЕ ================= -->
+    <!-- ============ ПРИЛОЖЕНИЕ ============ -->
     <section id="app">
       <h2>Приложение</h2>
-      <p class="lead">Экран, автозапуск, клавиши и поведение.</p>
       <div class="card">
         <div class="row"><div class="lbl"><b>Экраны</b><span>Где показывать снег</span></div>
-          <select data-k="monitorMode">
-            <option value="all">Все мониторы</option>
-            <option value="primary">Только главный</option>
-            <option value="cursor">Тот, где курсор</option>
-          </select></div>
+          <select data-k="monitorMode"><option value="all">Все мониторы</option><option value="primary">Только главный</option><option value="cursor">Тот, где курсор</option></select></div>
         <div class="row"><div class="lbl"><b>Запускать при входе</b><span>Снег идёт с первой минуты</span></div><div class="sw" data-k="autostart"></div></div>
-        <div class="row"><div class="lbl"><b>Экономия энергии</b><span>Меньше снега, когда ноутбук работает от батареи</span></div><div class="sw" data-k="energySaver"></div></div>
+        <div class="row"><div class="lbl"><b>Экономия энергии</b><span>Меньше снега, когда ноутбук от батареи</span></div><div class="sw" data-k="energySaver"></div></div>
       </div>
-
+      <h2>Горячие клавиши <span class="sub">нажмите на клавишу и введите новую</span></h2>
       <div class="card">
         <div class="row"><div class="lbl"><b>Вкл / выкл снег</b></div><button class="kbd" data-hk="toggle"></button></div>
         <div class="row"><div class="lbl"><b>Пауза</b></div><button class="kbd" data-hk="pause"></button></div>
         <div class="row"><div class="lbl"><b>Открыть настройки</b></div><button class="kbd" data-hk="settings"></button></div>
         <div class="row"><div class="lbl"><b>Смести весь снег</b></div><button class="kbd" data-hk="clear"></button></div>
-        <div class="row"><div class="lbl"><b>Слепить снежок</b></div><button class="kbd" data-hk="snowball"></button></div>
+        <div class="row"><div class="lbl"><b>Режим лепки</b></div><button class="kbd" data-hk="snowball"></button></div>
       </div>
-
       <div class="grid2">
         <button class="btn ghost" id="reset">Сбросить настройки</button>
         <button class="btn danger" id="quit">Выйти из Flake</button>
       </div>
-      <div class="hint">Настройки сохраняются автоматически в папку профиля приложения. Ключи и подписки не нужны — программа бесплатная.</div>
+      <div class="tip">Настройки сохраняются автоматически. Ключи и подписки не нужны — программа бесплатная и открытая.</div>
     </section>
   </main>
 </div>
 
+<script src="engine.js"></script>
 <script>
 (function () {
   const F = window.flake;
   let S = {};
+  const preview = window.FlakeEngine.create(document.getElementById('preview'), { preview: true, settings: {} });
+  const cv = document.getElementById('preview');
+  function fitPreview() {
+    const r = cv.getBoundingClientRect();
+    cv.width = Math.floor(r.width * (window.devicePixelRatio || 1));
+    cv.height = Math.floor(r.height * (window.devicePixelRatio || 1));
+    preview.resize();
+  }
+  new ResizeObserver(fitPreview).observe(cv);
+  setTimeout(fitPreview, 60);
 
   const fmt = (k, v) => {
-    if (k === 'density') return String(v);
+    if (k === 'density') return String(Math.round(v));
     if (k === 'wind') return (v > 0.05 ? '+' : '') + Number(v).toFixed(2);
     return Number(v).toFixed(2);
   };
 
   function paint() {
     document.querySelectorAll('.sw').forEach((el) => el.classList.toggle('on', !!S[el.dataset.k]));
-    document.querySelectorAll('input[type=range]').forEach((el) => { if (S[el.dataset.k] !== undefined) el.value = S[el.dataset.k]; });
-    document.querySelectorAll('[data-out]').forEach((el) => { el.textContent = fmt(el.dataset.out, S[el.dataset.out] ?? 0); });
-    document.querySelectorAll('.seg').forEach((seg) => {
-      const k = seg.dataset.seg;
-      seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', String(S[k]) === b.dataset.v));
+    document.querySelectorAll('input[type=range]').forEach((el) => {
+      const k = el.dataset.k, v = S[k];
+      if (v === undefined) return;
+      el.value = v;
+      const pct = ((v - el.min) / (el.max - el.min)) * 100;
+      el.style.setProperty('--pct', pct + '%');
     });
+    document.querySelectorAll('[data-out]').forEach((el) => { el.textContent = fmt(el.dataset.out, S[el.dataset.out] ?? 0); });
+    document.querySelectorAll('.seg').forEach((seg) => seg.querySelectorAll('button').forEach((b) =>
+      b.classList.toggle('on', String(S[seg.dataset.seg]) === b.dataset.v)));
     document.querySelectorAll('select').forEach((el) => { if (S[el.dataset.k] !== undefined) el.value = S[el.dataset.k]; });
     document.querySelectorAll('.swatch button').forEach((b) => b.classList.toggle('on', (S.lanternColor || '').toUpperCase() === b.dataset.c.toUpperCase()));
     document.querySelectorAll('[data-hk]').forEach((b) => { b.textContent = (S.hotkeys || {})[b.dataset.hk] || '—'; });
+    preview.setSettings(S);
+    const d = preview.debug();
+    document.getElementById('st-flakes').textContent = d.flakes;
+    document.getElementById('st-balls').textContent = d.balls;
+    document.getElementById('st-ledges').textContent = Math.max(0, ...d.ledges);
   }
 
-  function set(patch) { Object.assign(S, patch); F.set(patch); paint(); }
+  function set(patch) { Object.assign(S, patch); F.set(patch); if (patch.hotkeys) S.hotkeys = Object.assign({}, S.hotkeys, patch.hotkeys); paint(); }
 
-  // вкладки
   document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
     document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
     document.querySelectorAll('section').forEach((s) => s.classList.toggle('on', s.id === b.dataset.tab));
   });
-
-  // контролы
   document.querySelectorAll('.sw').forEach((el) => el.onclick = () => set({ [el.dataset.k]: !S[el.dataset.k] }));
-  document.querySelectorAll('input[type=range]').forEach((el) => el.oninput = () => {
-    const v = Number(el.value);
-    const patch = { [el.dataset.k]: v };
-    Object.assign(S, patch); F.set(patch);
-    document.querySelectorAll('[data-out]').forEach((x) => { x.textContent = fmt(x.dataset.out, S[x.dataset.out] ?? 0); });
-  });
-  document.querySelectorAll('.seg').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.onclick = () => {
-    const k = seg.dataset.seg;
-    const v = isNaN(Number(b.dataset.v)) ? b.dataset.v : Number(b.dataset.v);
-    set({ [k]: v });
-  }));
+  document.querySelectorAll('input[type=range]').forEach((el) => el.oninput = () => set({ [el.dataset.k]: Number(el.value) }));
+  document.querySelectorAll('.seg').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.onclick = () =>
+    set({ [seg.dataset.seg]: isNaN(Number(b.dataset.v)) ? b.dataset.v : Number(b.dataset.v) })));
   document.querySelectorAll('select').forEach((el) => el.onchange = () => set({ [el.dataset.k]: el.value }));
   document.querySelectorAll('.swatch button').forEach((b) => b.onclick = () => set({ lanternColor: b.dataset.c }));
 
-  // пресеты
   const PRESETS = {
-    calm: { density: 70, size: 1.5, snowfall: 1, windAuto: false, wind: 0.12, wobble: 0.6, glow: 0.8, frost: 0.3, stick: true },
-    storm: { density: 520, size: 0.9, snowfall: 3, windAuto: false, wind: 0.85, wobble: 1.8, glow: 0.35, frost: 0.55, stick: true },
-    newyear: { density: 220, size: 1.25, snowfall: 2, lanterns: true, snowman: true, plow: true, frost: 0.4, glow: 0.7 },
+    calm: { density: 70, size: 1.55, snowfall: 1, windAuto: false, wind: 0.1, wobble: 0.55, glow: 0.9, frost: 0.3, stick: true, streaks: 0, depth: 1.2 },
+    storm: { density: 540, size: 0.9, snowfall: 3, windAuto: false, wind: 0.88, wobble: 1.9, glow: 0.35, frost: 0.5, stick: true, streaks: 1.1, depth: 1 },
+    newyear: { density: 230, size: 1.3, snowfall: 2, lanterns: true, snowman: true, plow: true, frost: 0.55, crystals: 0.65, glow: 0.75, sparkle: 1 },
+    cinema: { density: 110, size: 1.7, snowfall: 1, glow: 1.3, frost: 0.15, depth: 1.5, streaks: 0, windAuto: false, wind: 0.25, timeScale: 0.8 },
   };
   document.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => set(PRESETS[b.dataset.preset]));
 
-  // горячие клавиши: клик → запись
   let rec = null;
   document.querySelectorAll('[data-hk]').forEach((b) => b.onclick = () => {
-    if (rec) { rec.classList.remove('rec'); }
+    if (rec) rec.classList.remove('rec');
     rec = b; b.classList.add('rec'); b.textContent = 'нажмите…';
   });
   window.addEventListener('keydown', (e) => {
     if (!rec) return;
     e.preventDefault();
     const parts = [];
-    if (e.ctrlKey) parts.push('CommandOrControl');
+    if (e.ctrlKey || e.metaKey) parts.push('CommandOrControl');
     if (e.altKey) parts.push('Alt');
     if (e.shiftKey) parts.push('Shift');
-    if (e.metaKey) parts.push('CommandOrControl');
     const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
     if (!['Control', 'Alt', 'Shift', 'Meta'].includes(key)) parts.push(key);
     if (parts.length < 2) return;
-    const acc = parts.join('+');
-    const hk = Object.assign({}, S.hotkeys, { [rec.dataset.hk]: acc });
-    rec.classList.remove('rec');
-    set({ hotkeys: hk });
-    rec = null;
+    set({ hotkeys: { [rec.dataset.hk]: parts.join('+') } });
+    rec.classList.remove('rec'); rec = null;
   });
 
+  let pausedNow = false;
+  document.getElementById('pause').onclick = () => {
+    pausedNow = !pausedNow;
+    preview.setPaused(pausedNow);
+    document.getElementById('pause').textContent = pausedNow ? '▶ Продолжить' : '⏸ Пауза';
+  };
+  document.getElementById('clear').onclick = () => { F.clear(); preview.clear(); };
   document.getElementById('reset').onclick = () => { F.reset(); location.reload(); };
   document.getElementById('quit').onclick = () => F.quit();
 
   F.onSettings((s) => { S = s; paint(); });
   F.getSettings().then((s) => { S = s; paint(); });
+  setInterval(() => { const d = preview.debug(); document.getElementById('st-flakes').textContent = d.flakes; document.getElementById('st-balls').textContent = d.balls; }, 900);
 })();
 </script>
 </body>
